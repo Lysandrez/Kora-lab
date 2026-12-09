@@ -71,6 +71,7 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:64px
     <div class="mb2"><img src="img/nathalie.jpg" alt=""><div><b>Nathalie</b><span>Coach mieux-être</span></div></div>
   </div>
   <div class="w">
+    <div class="htags"><span>🌿 Anti-stress</span><span>💪 Coaching</span><span>☀️ Plein air</span></div>
     <h1>Toujours à 100&nbsp;%, mais <i>vidée</i> à l'intérieur ?</h1>
     <p>J'aide les femmes de 30+ à éviter le burn-out en 90 jours. En douceur, sans pression ni jugement.</p>
     <div class="row">
@@ -275,6 +276,8 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 120px}
   .mb2 b{display:block;font-size:13.5px;line-height:1.2}.mb2 span{font-size:11.5px;color:var(--muted)}
   @keyframes fl{50%{translate:0 -6px}}
   .hero .w{position:relative;z-index:3;margin:-40px 14px 0;padding:24px 20px 20px;background:#fff;border-radius:28px;box-shadow:0 24px 46px -28px rgba(22,48,47,.55);width:auto}
+  .htags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .htags span{font-size:12.5px;font-weight:600;background:var(--sand);border:1.5px solid var(--sand-2);padding:5px 10px;border-radius:99px}
   .hero h1{font-size:33px;line-height:1.06;margin-bottom:10px}
   .hero h1 i{color:var(--coral)}
   .hero p{color:var(--muted);opacity:1;font-size:15.5px;margin-bottom:20px;max-width:none}
@@ -329,7 +332,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 120px}
 }
 @media (min-width:900px){.moi .rev{grid-column:1}}
 .collage,.tpts,.mphoto{display:none}
-@media (min-width:900px){.arch{display:contents}.mb1,.mb2{display:none}}
+@media (min-width:900px){.arch{display:contents}.mb1,.mb2,.htags{display:none}}
 .hero:has(.collage) .bg{}
 @media (min-width:900px){
   .w{padding:0 48px}
