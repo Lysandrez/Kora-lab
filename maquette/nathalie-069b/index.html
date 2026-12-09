@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="Nathalie, voici ta maquette de site">
+<meta property="og:description" content="Un site pensé pour ton coaching mieux-être, préparé par Kora Lab.">
+<meta property="og:image" content="https://kora-lab.fr/maquette/nathalie-069b/demo/img/plein-air-hd.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f4ef">
+<title>Maquette Nathalie Prost</title>
+<meta name="claude:search" content="Page de présentation d'une maquette de site pour une coach mieux-être. On y voit le site dans un écran de téléphone ou d'ordinateur, les choix de design expliqués, la formule proposée et un bouton WhatsApp. Style clair et sobre, pensé pour le mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   MOBILE FIRST : tout est pensé pour le téléphone,
+   l'ordinateur n'est qu'un bonus (min-width: 900px)
+   ========================================================= */
+:root{
+  --ink:#1f2124; --paper:#f7f4ef; --card:#fff; --line:#e8e2d8;
+  --terra:#c4623a; --terra-d:#a94f2b; --terra-l:#f5e6de; --muted:#6f6b66;
+  --wa:#25d366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}
+.w{padding:0 20px;max-width:1100px;margin:0 auto}
+
+/* ---------- Barre du haut ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.k{display:flex;gap:2.5px;align-items:flex-end;height:18px}
+.k i{width:4px;border-radius:2px;background:var(--ink)}
+.k i:nth-child(1),.k i:nth-child(3){height:18px}.k i:nth-child(2){height:11px;background:var(--terra)}
+.pill{font-size:12px;font-weight:500;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:99px;white-space:nowrap}
+
+/* ---------- Hero ---------- */
+.hero{padding:18px 20px 0;max-width:1100px;margin:0 auto}
+.hello{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--terra-d);background:var(--terra-l);padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero p{color:var(--muted);font-size:16px}
+
+/* ---------- Aperçu ---------- */
+.preview{padding:28px 20px 8px;max-width:1100px;margin:0 auto}
+.switch{display:flex;background:#ece6dc;border-radius:12px;padding:4px;margin:0 auto 18px;max-width:280px}
+.switch button{flex:1;border:0;background:transparent;font:600 14px Inter,sans-serif;color:var(--muted);padding:10px;border-radius:9px;cursor:pointer}
+.switch button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+.screen{position:relative;margin:0 auto;background:var(--ink);box-shadow:0 24px 50px -24px rgba(31,33,36,.5)}
+.screen .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9a958e;font-size:14px;padding:20px;background:#f1ede6}
+.screen iframe{position:relative;display:block;border:0;background:#fff}
+
+/* Téléphone */
+.screen.mob{width:min(300px,82vw);border-radius:40px;padding:10px}
+.screen.mob::before{content:"";position:absolute;z-index:3;top:16px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:12px;background:var(--ink)}
+.screen.mob .vp{position:relative;border-radius:31px;overflow:hidden;aspect-ratio:9/19.5;background:#fff}
+.screen.mob iframe{width:390px;height:823px;transform-origin:0 0}
+
+
+/* Sections délimitées, en douceur */
+section.band{background:#fffdf9;border-radius:28px;margin:14px 10px;padding:30px 18px 32px;box-shadow:0 1px 0 rgba(31,33,36,.03),0 18px 40px -30px rgba(31,33,36,.18)}
+section.band.band-ink{background:#efe8dc;box-shadow:none}
+.sec:not(.band){padding-bottom:30px}
+.label{display:flex;align-items:center;gap:8px}
+.label::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--terra)}
+.end.band{padding:40px 22px}
+.preview{padding-bottom:24px}
+@media (min-width:900px){section.band{max-width:1120px;margin:24px auto;padding:56px 56px 60px;border-radius:36px}.end.band{max-width:760px}}
+
+/* Mobile compact */
+
+.offer .deadline{display:block;text-align:center;margin-top:12px;border-color:rgba(255,255,255,.35);color:#f2c3ae}
+.how{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.how summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:600;font-size:15px}
+.how summary::-webkit-details-marker{display:none}
+.how summary span{font-weight:500;color:var(--muted);font-size:13px}
+.how summary::after{content:"+";font-size:20px;color:var(--terra);margin-left:8px}
+.how[open] summary::after{content:"–"}
+.how .steps{border:0;padding:0}
+.how .note{padding-bottom:14px}
+.swipe-hint{display:none}
+@media (max-width:899px){
+  .hero{padding-top:6px}
+  .hero h1{font-size:27px}
+  .hero p{font-size:15px}
+  .preview{padding-top:20px}
+  .sec{padding-top:36px}
+  .sec h2{font-size:23px}
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{flex:0 0 84%;scroll-snap-align:center}
+  .swipe-hint{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:8px}
+  .end{padding-top:40px}
+}
+/* Ordinateur */
+.screen.desk{width:100%;max-width:900px;border-radius:14px;padding:8px}
+.screen.desk .bar{display:flex;align-items:center;gap:5px;padding:6px 8px 8px}
+.screen.desk .bar b{width:8px;height:8px;border-radius:50%;background:#4b4f55}
+.screen.desk .bar span{margin-left:8px;flex:1;background:#2c2f34;color:#a3a3a3;font-size:11px;padding:4px 10px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.screen.desk .vp{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/10}
+.screen.desk iframe{width:1440px;height:900px;transform-origin:0 0}
+.hidden{display:none!important}
+
+.full{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;font-weight:600;font-size:15px;color:var(--terra-d);padding:12px}
+.full svg{width:16px;height:16px}
+
+/* ---------- Sections ---------- */
+.sec{padding:44px 20px 0;max-width:1100px;margin:0 auto}
+.label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+.sec h2{font-size:25px;margin-bottom:18px}
+
+/* Pourquoi ces choix : liste compacte */
+.why{display:grid;gap:10px}
+.why-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.why-item .ico{flex:none;width:40px;height:40px;border-radius:11px;background:var(--terra-l);display:grid;place-items:center;font-size:19px}
+.why-item h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:3px}
+.why-item p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.sw{display:flex;gap:6px;margin-top:10px}
+.sw span{width:26px;height:26px;border-radius:8px;border:1px solid rgba(0,0,0,.07)}
+.fd{margin-top:10px;font-size:20px}
+
+/* Pourquoi un site */
+.intro2{color:var(--muted);font-size:16px;margin:-8px 0 18px}
+.app{display:grid;gap:10px}
+.app-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.app-item:last-child{border:0}.app-item::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.app-item h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:4px}
+.app-item p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.app-item .vs{display:grid;gap:6px;margin-top:10px;font-size:13.5px}
+.app-item .vs span{display:block;padding:7px 10px;border-radius:9px}
+.app-item .vs .a{background:#f3efe9;color:var(--muted)}
+.app-item .vs .b{background:var(--terra-l);color:var(--terra-d);font-weight:500}
+@media (min-width:900px){.app{grid-template-columns:1fr 1fr;gap:16px}.app-item{padding:24px}}
+
+/* Offre */
+.offer{background:var(--ink);color:#fff;border-radius:22px;padding:24px 22px}
+.offer .name{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#e9b39b}
+.offer .price{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+.offer .price strong{font-family:Fraunces,serif;font-size:44px;line-height:1}
+.offer .price small{color:#aaa;font-size:14px}
+.offer .desc{color:#cfcac3;font-size:15px}
+.offer ul{list-style:none;display:grid;gap:10px;margin:20px 0 22px;font-size:15px}
+.offer li{display:flex;gap:10px}
+.offer li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--terra) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+
+.duo{display:grid;gap:14px}
+/* Étapes */
+.steps{list-style:none;display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.steps li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.steps li:last-child{border:0}
+.steps .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--muted);font-size:14px}
+
+.note{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+
+/* Fin */
+.end{text-align:center;padding:48px 20px 24px;max-width:640px;margin:0 auto}
+.end h2{font-size:25px;margin-bottom:8px}
+.end p{color:var(--muted);font-size:15px}
+.deadline{display:inline-block;margin-top:16px;font-size:13px;font-weight:500;color:var(--terra-d);border:1px dashed var(--terra);border-radius:99px;padding:7px 14px}
+footer{text-align:center;font-size:12px;color:#a19b93;padding:12px 20px 8px}
+
+/* ---------- Barre d'action collante (le vrai CTA mobile) ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(247,244,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.dock .info{flex:1;min-width:0;line-height:1.25}
+.dock .info b{display:block;font-size:15px}
+.dock .info span{font-size:12.5px;color:var(--muted)}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;font-weight:600;font-size:15px;padding:13px 18px;border-radius:14px;white-space:nowrap;transition:.15s}
+.btn-wa:active{transform:scale(.97)}
+.btn-wa svg{width:20px;height:20px;fill:#fff}
+.btn-block{width:100%;padding:15px}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .top{padding:22px 32px}
+  .hero{text-align:center;padding:40px 32px 0}
+  .hero h1{font-size:52px;max-width:780px;margin:0 auto 14px}
+  .hero p{font-size:18px;max-width:580px;margin:0 auto}
+  .preview{padding-top:40px}
+  .sec{padding:80px 32px 0}
+  .sec h2{font-size:38px;margin-bottom:28px}
+  .why{grid-template-columns:1fr 1fr;gap:16px}
+  .why-item{padding:24px}
+  .duo{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+  .offer{padding:36px}
+  .end{padding:90px 32px 40px}
+  .end h2{font-size:38px}
+  .dock{left:auto;right:24px;bottom:24px;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.12);max-width:420px}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     KORA LAB · TEMPLATE PAGE MAQUETTE
+     Pour chaque prospect :
+       1. Copie ce dossier en /maquette/<prenom-metier-xxxx>/
+       2. Mets la maquette du site dans demo/index.html
+       3. Modifie uniquement CONFIG en bas de page
+     ========================================================= -->
+
+<header class="top">
+  <a class="logo" href="https://kora-lab.fr" target="_blank" rel="noopener"><span class="k"><i></i><i></i><i></i></span>Kora Lab</a>
+  <span class="pill">🔒 Page privée</span>
+</header>
+
+<section class="hero">
+  <span class="hello">👋 Pour <span data-k="prenom"></span></span>
+  <h1>Voici à quoi pourrait ressembler <em>ton site</em>.</h1>
+  <p data-k="intro"></p>
+</section>
+
+<section class="preview">
+  <div class="switch" role="tablist">
+    <button class="on" data-view="mob">📱 Téléphone</button>
+    <button data-view="desk">💻 Ordinateur</button>
+  </div>
+
+  <div class="screen mob" id="mob">
+    <div class="vp"><div class="ph">Ta maquette s'affiche ici</div><iframe data-demo title="Maquette téléphone"></iframe></div>
+  </div>
+  <div class="screen desk hidden" id="desk">
+    <div class="bar"><b></b><b></b><b></b><span data-k="domaine"></span></div>
+    <div class="vp"><div class="ph">Ta maquette s'affiche ici</div><iframe data-demo title="Maquette ordinateur"></iframe></div>
+  </div>
+
+  <a class="full" data-demo-link target="_blank" rel="noopener">Voir en plein écran
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</section>
+
+<section class="sec band">
+  <div class="label">Pourquoi ces choix</div>
+  <h2>Rien n'est là par hasard.</h2>
+  <div class="why swipe" id="why"></div>
+  <div class="swipe-hint">Fais glisser →</div>
+</section>
+
+<section class="sec">
+  <div class="label">Pourquoi un site</div>
+  <h2 id="appTitle"></h2>
+  <p class="intro2" id="appIntro"></p>
+  <div class="app" id="app"></div>
+</section>
+
+<section class="sec offer-sec band band-ink">
+  <div class="label">Ce que je te propose</div>
+  <h2>On le met en ligne, pour de vrai.</h2>
+  <div class="offer">
+    <div class="name" data-k="formule"></div>
+    <div class="price"><strong><span data-k="prix"></span> €</strong><small>une seule fois</small></div>
+    <p class="desc" data-k="formuleDesc"></p>
+    <ul id="inclus"></ul>
+    <a class="btn-wa btn-block" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Je veux ce site</a>
+    <div class="deadline">⏳ Maquette réservée jusqu'au <strong data-k="dateLimite"></strong></div>
+  </div>
+  <details class="how">
+    <summary>Comment ça se passe ? <span>4 étapes</span></summary>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Tes retours</b><span>On ajuste la maquette ensemble.</span></div></li>
+      <li><span class="n">2</span><div><b>Acompte de 30 %</b><span>Pour lancer la création.</span></div></li>
+      <li><span class="n">3</span><div><b>En ligne en 8 jours max</b><span>Le solde se règle avant la mise en ligne.</span></div></li>
+      <li><span class="n">4</span><div><b>C'est à toi</b><span>Le site et le nom de domaine t'appartiennent.</span></div></li>
+    </ol>
+    <p class="note">Maintenance facultative dès 10 €/mois, rien de technique à gérer.</p>
+  </details>
+</section>
+
+<section class="end band">
+  <h2>Elle te plaît ?</h2>
+  <p>Une question, un changement, une hésitation : écris-moi, je réponds vite.</p>
+  <a class="btn-wa btn-block" data-wa target="_blank" rel="noopener" style="max-width:360px;margin:18px auto 0"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Écrire à Lysandre</a>
+</section>
+
+<footer>Kora Lab · L'atelier web · kora-lab.fr</footer>
+
+<div class="dock">
+  <div class="info"><b><span data-k="formule"></span> · <span data-k="prix"></span> €</b><span>Réponse rapide sur WhatsApp</span></div>
+  <a class="btn-wa" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Je le veux</a>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol></svg>
+
+<template id="demo-inline"></template>
+
+<script>
+/* ============ À MODIFIER POUR CHAQUE PROSPECT ============ */
+const CONFIG = {
+  prenom: "Nathalie",
+  intro: "J'ai imaginé un site qui fait pour toi ce que ton Insta fait déjà, mais 24 h/24 : parler aux femmes de 30+ stressées, leur montrer ta méthode S.M.S et les amener à te demander ton plan offert.",
+  domaine: "nathalieprost-coach.fr",
+  demo: "demo/index.html",
+  formule: "Formule Complet",
+  prix: "290",
+  formuleDesc: "Un site complet, pensé pour transformer tes visiteuses en clientes.",
+  inclus: [
+    "Site sur mesure, téléphone et ordinateur",
+    "Ta méthode S.M.S et tes accompagnements mis en valeur",
+    "Ton plan offert en vitrine pour récupérer des contacts",
+    "Référencement Google local (coach mieux-être + ta ville)",
+    "En ligne en 8 jours maximum"
+  ],
+  apportsTitre: "Ton Insta marche. Un site le fait travailler pour toi.",
+  apportsIntro: "Tu as déjà ta méthode, ton plan offert et des abonnées. Le site ne remplace pas ton Insta : il récupère tout ce qu'Instagram laisse filer.",
+  apports: [
+    { t:"On te trouve sur Google", p:"Celles qui cherchent une coach près de chez elles ne passent pas par Instagram." },
+    { t:"Ton plan offert tourne 24 h/24", p:"Plus besoin de gérer chaque « go » en DM : les demandes arrivent toutes seules." },
+    { t:"Tu rassures avant le premier échange", p:"Ta méthode, tes formules, ton parcours : tout est clair en 1 minute." },
+    { t:"Tu ne dépends plus d'Instagram", p:"Un compte peut être bloqué ou perdre sa portée. Ton site, lui, t'appartient." }
+  ],
+  dateLimite: "16 décembre",
+  whatsapp: "33780935128",
+  messageWa: "Bonjour Lysandre, c'est Nathalie, j'ai vu ma maquette et j'aimerais en parler !",
+  choix: [
+    { ico:"🎯", titre:"Elle parle à TA cliente", texte:"Dès la première phrase, une femme de 30+ stressée se reconnaît : fatigue, charge mentale, peur de craquer. Elle reste, parce qu'on parle d'elle." },
+    { ico:"🎁", titre:"Ton plan offert en vitrine", texte:"Ton « DM go » marche sur Insta. Sur le site, il est visible partout, même par celles qui ne te suivent pas encore : plus de contacts, sans effort." },
+    { ico:"📸", titre:"Tes vraies photos", texte:"Tes séances en plein air, tes cours en groupe : on voit la vraie Nathalie sur le terrain. C'est ce qui donne confiance, bien plus qu'une photo de banque d'images." , couleurs:["#1f8a8a","#f7f1e8","#ef7b5a"] },
+    { ico:"📱", titre:"Pensé pour le téléphone", texte:"Tes clientes arrivent depuis Instagram, donc sur mobile. Un bouton « plan offert » les suit en bas de l'écran : elles passent à l'action en un geste." }
+  ]
+};
+/* ========================================================= */
+
+document.querySelectorAll("[data-k]").forEach(el => el.textContent = CONFIG[el.dataset.k] ?? "");
+document.title = "Maquette pour " + CONFIG.prenom + " · Kora Lab";
+const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.messageWa);
+document.querySelectorAll("[data-wa]").forEach(a => a.href = wa);
+
+if (CONFIG.demo === "inline") {
+  const html = document.getElementById("demo-inline").innerHTML;
+  document.querySelectorAll("[data-demo]").forEach(f => f.srcdoc = html);
+  const url = URL.createObjectURL(new Blob([html], {type:"text/html"}));
+  document.querySelectorAll("[data-demo-link]").forEach(a => a.href = url);
+} else if (CONFIG.demo) {
+  document.querySelectorAll("[data-demo]").forEach(f => f.src = CONFIG.demo);
+  document.querySelectorAll("[data-demo-link]").forEach(a => a.href = CONFIG.demo);
+} else {
+  document.querySelectorAll("[data-demo]").forEach(f => f.remove());
+  document.querySelectorAll("[data-demo-link]").forEach(a => a.classList.add("hidden"));
+}
+
+document.getElementById("appTitle").textContent = CONFIG.apportsTitre || "";
+document.getElementById("appIntro").textContent = CONFIG.apportsIntro || "";
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("app").innerHTML = (CONFIG.apports || []).map(x => `
+  <div class="app-item"><div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div>
+  </div>`).join("");
+
+document.getElementById("inclus").innerHTML = CONFIG.inclus.map(i => `<li>${i}</li>`).join("");
+document.getElementById("why").innerHTML = CONFIG.choix.map(c => `
+  <div class="why-item"><div class="ico">${c.ico}</div><div>
+    <h3>${c.titre}</h3><p>${c.texte}</p>
+    ${c.couleurs ? `<div class="sw">${c.couleurs.map(x => `<span style="background:${x}"></span>`).join("")}</div>` : ""}
+    ${c.police ? `<div class="fd" style="font-family:${c.police},serif">Aa Bb Cc</div>` : ""}
+  </div></div>`).join("");
+
+/* Mise à l'échelle des iframes : le site s'affiche comme sur un vrai écran */
+function fit(){
+  document.querySelectorAll(".screen .vp").forEach(vp => {
+    const f = vp.querySelector("iframe"); if (!f) return;
+    const k = vp.clientWidth / f.offsetWidth;
+    f.style.height = Math.ceil(vp.clientHeight / k) + "px";
+    f.style.transform = "scale(" + k + ")";
+  });
+}
+addEventListener("resize", fit); addEventListener("load", fit); fit();
+
+/* Bascule téléphone / ordinateur */
+document.querySelectorAll(".switch button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".switch button").forEach(x => x.classList.toggle("on", x === b));
+  ["mob","desk"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== b.dataset.view));
+  fit();
+});
+/* Vue par défaut selon l'appareil */
+if (matchMedia("(min-width: 900px)").matches) document.querySelector('.switch button[data-view="desk"]').click();
+</script>
+</body>
+</html>
