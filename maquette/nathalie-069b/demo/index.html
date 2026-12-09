@@ -203,17 +203,8 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:64px
     <p class="rv">J'accompagne les femmes qui portent tout sur leurs épaules et qui sentent que la pression devient trop forte.</p>
     <p class="rv">Ma conviction : on relâche le stress en bougeant, pas à pas, et toujours sans jugement.</p>
     <div class="quote rv">« Prendre soin de toi n'est pas un luxe. C'est ce qui te permet de tenir. »</div>
+    <div class="rev rv"><b>★★★★★ Tes avis clientes ici</b>Emplacement réservé aux vrais témoignages de tes clientes.</div>
   </div></div>
-</section>
-
-<!-- AVIS -->
-<style>
-.avis{padding-top:0}
-.rev{border:2px dashed var(--sand-2);border-radius:22px;padding:20px;text-align:center;color:var(--muted);font-size:15px}
-.rev b{display:block;color:var(--ink);font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;margin-bottom:4px}
-</style>
-<section class="avis">
-  <div class="w"><div class="rev rv"><b>★★★★★ Tes avis clientes ici</b>Emplacement réservé aux vrais témoignages de tes clientes.</div></div>
 </section>
 
 <!-- PLAN OFFERT -->
@@ -232,7 +223,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 120px}
 </style>
 <section class="gift" id="plan">
   <div class="w"><div class="box rv">
-    <div><h2>Ton plan anti-épuisement, offert</h2>
+    <div><h2>Ton plan anti&#8209;épuisement, offert</h2>
     <p>Commence à souffler dès cette semaine.</p></div>
     <div><ul><li>Les 3 signaux qui doivent t'alerter</li><li>Une routine de 10 minutes pour décompresser</li><li>Les premières étapes de la méthode S.M.S</li></ul>
     <a class="btn" href="https://www.instagram.com/coach.nathalieprost/" target="_blank" rel="noopener">Je le reçois gratuitement →</a>
@@ -247,6 +238,37 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 120px}
 .dock.show{transform:none}
 .dock .btn{flex:1;min-height:50px;font-size:15px;padding:0 12px}
 .dock .ig{flex:none;width:50px;min-height:50px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+
+/* ===== MOBILE : hero + fin de page ===== */
+.rev{border:2px dashed var(--sand-2);border-radius:18px;padding:16px;text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+.rev b{display:block;color:var(--ink);font-family:"DM Serif Display",serif;font-weight:400;font-size:19px;margin-bottom:2px}
+@media (max-width:899px){
+  /* Hero : photo en haut, texte dans une carte qui chevauche */
+  .hero{display:block;height:auto;min-height:0;color:var(--ink);background:var(--sand);padding-bottom:8px}
+  .hero::after{display:none}
+  .hero .bg{position:relative;inset:auto;display:block;width:100%;height:56svh;min-height:360px;border-radius:0 0 40px 40px;object-position:58% 45%;animation:none}
+  .hero .w{position:relative;z-index:2;margin:-46px 14px 0;width:auto;background:#fff;border-radius:28px;padding:24px 20px 20px;box-shadow:0 24px 44px -26px rgba(22,48,47,.5)}
+  .hero h1{font-size:34px;color:var(--ink)}
+  .hero h1 i{color:var(--coral)}
+  .hero p{color:var(--muted);opacity:1;font-size:16px;margin-bottom:18px}
+  .b-glass{background:var(--sand);color:var(--ink);border:1.5px solid var(--sand-2);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .scrollhint{color:var(--muted);margin-top:14px}
+  nav{position:absolute}
+  .test{border-radius:28px;margin:18px 10px 0}
+  /* Fin de page : une carte « Moi » qui regroupe portrait, citation et avis */
+  .moi{padding:20px 0 34px}
+  .moi .w>div{background:#fff;border-radius:30px;padding:26px 20px 20px;box-shadow:0 18px 40px -30px rgba(22,48,47,.4)}
+  .me{flex-direction:column;text-align:center;gap:10px}
+  .me img{width:96px;height:96px}
+  .me h2{font-size:30px}
+  .moi p{text-align:center;font-size:15.5px}
+  .quote{background:none;color:var(--ink);font-size:21px;font-style:italic;text-align:center;padding:18px 6px 4px;margin-top:8px;border-top:1px solid var(--sand-2);border-radius:0}
+  .quote::before{content:"❝";display:block;color:var(--coral);font-size:34px;line-height:1;margin-bottom:4px;font-style:normal}
+  .gift{padding:0 0 110px}
+  .gift .w{padding:0 10px}
+  .box{border-radius:30px;padding:30px 22px}
+}
+@media (min-width:900px){.moi .rev{grid-column:1}}
 .collage,.tpts,.mphoto{display:none}
 .hero:has(.collage) .bg{}
 @media (min-width:900px){
