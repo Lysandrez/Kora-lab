@@ -8,41 +8,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--sea:#1f8a8a;--sea-d:#125856;--sea-l:#dcf0ed;--sand:#f7f1e8;--sand-2:#eee3d3;--ink:#16302f;--muted:#5d6b69;--coral:#ef7b5a;--coral-d:#d9623f}
+/* Système commun : sable en fond, cartes blanches arrondies, turquoise profond, corail pour l'action */
+:root{--sea:#1f8a8a;--sea-d:#125856;--sea-l:#dcf0ed;--sand:#f6f0e6;--sand-2:#ebe1d1;--ink:#16302f;--muted:#5d6b69;--coral:#ef7b5a;--coral-d:#d4603e;--r:28px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth}
-body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:56px 0}
-.k{font-size:13px;font-weight:700;color:var(--sea);margin-bottom:8px}
-.h2{font-size:34px;margin-bottom:12px}
+.w{max-width:1140px;margin:0 auto;padding:0 18px}
+section{padding:22px 0}
+.card{background:#fff;border-radius:var(--r);padding:26px 20px;box-shadow:0 20px 44px -34px rgba(22,48,47,.45)}
+.k{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--sea);letter-spacing:.02em;margin-bottom:8px}
+.k::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--coral)}
+.h2{font-size:30px;margin-bottom:10px}
 .h2 i{color:var(--coral)}
-.lead{color:var(--muted);font-size:16.5px;margin-bottom:24px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border-radius:16px;font-weight:700;font-size:16px;transition:transform .15s,background .2s;cursor:pointer;border:0;font-family:inherit}
+.lead{color:var(--muted);font-size:15.5px;margin-bottom:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 20px;border-radius:16px;font:700 16px "DM Sans",sans-serif;border:0;cursor:pointer;text-align:center;transition:transform .15s}
 .btn:active{transform:scale(.97)}
-.b-main{background:var(--coral);color:#fff;box-shadow:0 12px 26px -10px rgba(239,123,90,.8)}
+.b-main{background:var(--coral);color:#fff;box-shadow:0 12px 24px -12px rgba(239,123,90,.9)}
+.b-soft{background:var(--sand);color:var(--ink);border:1.5px solid var(--sand-2)}
 .b-dark{background:var(--ink);color:#fff}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <style>
-nav{position:absolute;inset:0 0 auto;z-index:10}
-nav .w{display:flex;justify-content:space-between;align-items:center;height:64px}
-.brand{color:#fff;line-height:1.05}
-.brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;display:block}
-.brand small{font-size:11px;opacity:.85;letter-spacing:.04em}
-.links{display:none;gap:28px;color:#fff;font-size:15px;font-weight:500}
-.ncta{background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.4);padding:9px 14px;border-radius:99px;font-size:14px;font-weight:600}
+nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,box-shadow .3s}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:62px}
+.brand{color:#fff;line-height:1.05;transition:color .3s}
+.brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:20px;display:block}
+.brand small{font-size:11px;opacity:.85}
+.links{display:none;gap:28px;font-size:15px;font-weight:500}
+.ncta{background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.45);padding:9px 14px;border-radius:99px;font-size:13.5px;font-weight:700;transition:.3s}
+nav.solid{background:rgba(246,240,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--sand-2)}
+nav.solid .brand{color:var(--ink)}
+nav.solid .ncta{background:var(--coral);border-color:var(--coral)}
 </style>
-<nav><div class="w">
+<nav id="nav"><div class="w">
   <a class="brand" href="#"><b>Nathalie Prost</b><small>Coach mieux-être</small></a>
   <div class="links"><a href="#test">Le test</a><a href="#methode">La méthode</a><a href="#offres">Accompagnements</a><a href="#moi">Qui suis-je</a></div>
   <a class="ncta" href="#plan">🎁 Plan offert</a>
@@ -50,64 +57,65 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:64px
 
 <!-- HERO -->
 <style>
-.hero{position:relative;min-height:640px;height:86svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 35%;animation:zoom 14s ease-out both}
-@keyframes zoom{from{transform:scale(1.05)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,35,35,.45),rgba(8,35,35,0) 28%,rgba(8,35,35,.7) 62%,rgba(8,35,35,.95))}
-.hero .w{position:relative;z-index:2;padding-bottom:28px;width:100%}
-.hero h1{font-size:40px;margin-bottom:12px}
-.hero h1 i{color:#ffc3a6}
-.hero p{font-size:17px;opacity:.92;margin-bottom:22px;max-width:520px}
+.hero{position:relative;padding-bottom:6px}
+.hero .bg{width:100%;height:54svh;min-height:340px;max-height:520px;object-fit:cover;object-position:58% 48%;border-radius:0 0 38px 38px}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(rgba(8,35,35,.45),transparent);z-index:1;pointer-events:none}
+.hero .w{position:relative;z-index:2;margin-top:-52px}
+.hero .card{padding:24px 20px 20px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--sea-d);background:var(--sea-l);padding:6px 11px;border-radius:99px;margin-bottom:12px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--sea)}
+.hero h1{font-size:34px;margin-bottom:10px}
+.hero h1 i{color:var(--coral)}
+.hero p{color:var(--muted);font-size:15.5px;margin-bottom:18px}
 .hero .row{display:grid;gap:10px}
-.b-glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.scrollhint{display:flex;justify-content:center;margin-top:18px;opacity:.75;font-size:13px;gap:6px;align-items:center}
-.scrollhint span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(5px)}}
+.mini{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--sand-2);font-size:13.5px;color:var(--muted)}
+.mini img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.collage{display:none}
 </style>
 <header class="hero">
   <img class="bg" src="img/plein-air-hd.jpg" alt="Séance collective en plein air sous les palmiers">
-  <div class="w">
+  <div class="w"><div class="card">
+    <span class="chip"><i></i>Femmes 30+ · coaching & séances</span>
     <h1>Toujours à 100&nbsp;%, mais <i>vidée</i> à l'intérieur ?</h1>
     <p>J'aide les femmes de 30+ à éviter le burn-out en 90 jours. En douceur, sans pression ni jugement.</p>
     <div class="row">
       <a class="btn b-main" href="#test">Faire le test en 30 secondes</a>
-      <a class="btn b-glass" href="#plan">🎁 Recevoir mon plan offert</a>
+      <a class="btn b-soft" href="#plan">🎁 Recevoir mon plan offert</a>
     </div>
-    <div class="scrollhint"><span>↓</span> Découvre la méthode</div>
+    <div class="mini"><img src="img/nathalie.jpg" alt="">Nathalie Prost, coach mieux-être</div>
   </div>
   <div class="collage" aria-hidden="true">
-    <img class="c1" src="img/plein-air-hd.jpg" alt="">
     <img class="c2" src="img/coaching.jpg" alt="">
     <div class="c3"><img src="img/nathalie.jpg" alt=""><div><b>Nathalie</b><span>Coach mieux-être</span></div></div>
     <div class="c4"><b>90 jours</b><span>pour retrouver ton souffle</span></div>
     <div class="c5"><b>🧭 Fais le test</b>Découvre en 30 secondes si tu es en train de t'épuiser.</div>
-  </div>
+  </div></div>
 </header>
 
 <!-- TEST -->
 <style>
-.test{background:#fff;border-radius:0 0 28px 28px}
-.quiz{background:var(--sand);border-radius:24px;padding:20px}
-.qbar{height:6px;background:var(--sand-2);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.quiz{background:var(--sand);border-radius:22px;padding:18px}
+.qbar{height:6px;background:var(--sand-2);border-radius:9px;overflow:hidden;margin-bottom:14px}
 .qbar i{display:block;height:100%;width:0;background:var(--sea);border-radius:9px;transition:width .35s}
-.qn{font-size:13px;color:var(--muted);margin-bottom:6px}
-.qq{font-family:"DM Serif Display",serif;font-size:25px;line-height:1.15;margin-bottom:18px;min-height:58px}
+.qn{font-size:12.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.qq{font-family:"DM Serif Display",serif;font-size:23px;line-height:1.15;margin-bottom:16px;min-height:54px}
 .qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qa button{min-height:56px;border-radius:16px;border:2px solid var(--sand-2);background:#fff;font:600 16px "DM Sans",sans-serif;color:var(--ink);cursor:pointer;transition:.15s}
-.qa button:active{transform:scale(.96);border-color:var(--sea)}
+.qa button{min-height:54px;border-radius:15px;border:2px solid var(--sand-2);background:#fff;font:600 15.5px "DM Sans",sans-serif;color:var(--ink);cursor:pointer;transition:.15s}
+.qa button:active,.qa button:hover{border-color:var(--sea);background:var(--sea-l)}
 .res{display:none;text-align:center}
-.res .gauge{font-family:"DM Serif Display",serif;font-size:56px;color:var(--coral);line-height:1}
-.res h3{font-size:26px;margin:6px 0 8px}
-.res p{color:var(--muted);margin-bottom:18px}
+.res .gauge{font-family:"DM Serif Display",serif;font-size:52px;color:var(--coral);line-height:1}
+.res h3{font-size:25px;margin:6px 0 8px}
+.res p{color:var(--muted);font-size:15px;margin-bottom:16px}
 .quiz.done .q{display:none}.quiz.done .res{display:block}
+.tpts{display:none}
 </style>
-<section class="test" id="test">
-  <div class="w">
-    <div class="tintro">
-    <div class="k rv">Le test rapide</div>
-    <h2 class="h2 rv">Es-tu en train de <i>t'épuiser</i> ?</h2>
-    <p class="lead rv">4 questions, réponds avec ton cœur.</p>
-    <ul class="tpts"><li>⏱ 30 secondes</li><li>💬 Un conseil adapté à ton résultat</li><li>🔒 Rien à remplir</li></ul>
+<section id="test">
+  <div class="w"><div class="card tgrid">
+    <div>
+      <div class="k rv">Le test rapide</div>
+      <h2 class="h2 rv">Es-tu en train de <i>t'épuiser</i> ?</h2>
+      <p class="lead rv">4 questions, réponds avec ton cœur.</p>
+      <ul class="tpts"><li>⏱ 30 secondes</li><li>💬 Un conseil adapté à ton résultat</li><li>🔒 Rien à remplir</li></ul>
     </div>
     <div class="quiz rv" id="quiz">
       <div class="q">
@@ -123,66 +131,67 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:64px
         <a class="btn b-main" href="#plan">Recevoir mon plan offert</a>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- METHODE -->
 <style>
-.tl{position:relative;display:grid;gap:22px;padding-left:34px;margin-bottom:26px}
-.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--sand-2)}
-.tl .fill{position:absolute;left:11px;top:6px;width:2px;height:0;background:var(--sea);transition:height .2s linear}
+.tl{position:relative;display:grid;gap:18px;padding-left:32px;margin:4px 0 22px}
+.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--sand-2)}
+.tl .fill{position:absolute;left:10px;top:6px;width:2px;height:0;background:var(--sea);transition:height .15s linear}
 .st{position:relative}
-.st::before{content:"";position:absolute;left:-30px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--sand);border:3px solid var(--sea)}
-.st small{font-size:13px;font-weight:700;color:var(--coral)}
-.st h3{font-size:23px;margin:2px 0 4px}
-.st p{color:var(--muted);font-size:15px}
-.ph{border-radius:24px;overflow:hidden;position:relative}
-.ph img{width:100%;height:300px;object-fit:cover;object-position:50% 30%}
-.ph span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);font-size:13px;font-weight:600;padding:8px 12px;border-radius:99px}
+.st::before{content:"";position:absolute;left:-29px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--sea)}
+.st small{font-size:12.5px;font-weight:700;color:var(--coral)}
+.st h3{font-size:21px;margin:1px 0 3px}
+.st p{color:var(--muted);font-size:14.5px}
+.ph{border-radius:22px;overflow:hidden;position:relative}
+.ph img{width:100%;height:240px;object-fit:cover;object-position:50% 30%}
+.ph span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:99px}
 </style>
 <section id="methode">
-  <div class="w grid2">
+  <div class="w"><div class="card mgrid">
     <div>
       <div class="k rv">La méthode S.M.S</div>
       <h2 class="h2 rv">90 jours pour <i>souffler</i>, sans tout changer.</h2>
-      <p class="lead rv">Un pas après l'autre, à ton rythme.</p>
       <div class="tl" id="tl"><span class="fill" id="fill"></span>
-        <div class="st rv"><small>Mois 1</small><h3>Relâcher la pression</h3><p>On repère ce qui t'épuise et on pose des habitudes simples pour décompresser.</p></div>
-        <div class="st rv"><small>Mois 2</small><h3>Bouger pour libérer le stress</h3><p>Des séances courtes, à la maison ou dehors, qui détendent le corps et la tête.</p></div>
-        <div class="st rv"><small>Mois 3</small><h3>Ancrer ton équilibre</h3><p>Une routine qui tient dans ta vraie vie, pour ne plus retomber.</p></div>
+        <div class="st rv"><small>Mois 1</small><h3>Relâcher la pression</h3><p>On repère ce qui t'épuise et on pose des habitudes simples.</p></div>
+        <div class="st rv"><small>Mois 2</small><h3>Bouger pour libérer le stress</h3><p>Des séances courtes, chez toi ou dehors.</p></div>
+        <div class="st rv"><small>Mois 3</small><h3>Ancrer ton équilibre</h3><p>Une routine qui tient dans ta vraie vie.</p></div>
       </div>
     </div>
-    <div class="ph rv"><img src="img/coaching.jpg" alt="Nathalie en séance d'entraînement à la maison" loading="lazy"><span>🏡 Même chez toi, sans matériel compliqué</span></div>
-  </div>
+    <div class="ph rv"><img src="img/coaching.jpg" alt="Nathalie en séance d'entraînement à la maison" loading="lazy"><span>🏡 Même chez toi</span></div>
+  </div></div>
 </section>
 
-<!-- OFFRES : carrousel -->
+<!-- OFFRES -->
 <style>
-.offres{background:var(--ink);color:#fff}
-.offres .lead{color:#b7c7c5}
-.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 8px;margin:0 -20px;scrollbar-width:none}
+.offres{background:var(--ink);color:#fff;border-radius:34px;margin:22px 0;padding:40px 0 30px}
+.offres .k{color:#86d6ca}
+.offres .lead{color:#b5c6c4}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 6px;margin:0 -18px;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
-.card{flex:0 0 82%;scroll-snap-align:center;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;height:190px;object-fit:cover}
-.card .in{padding:18px;display:flex;flex-direction:column;flex:1}
-.card .tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--sea-d);background:var(--sea-l);padding:4px 10px;border-radius:99px;margin-bottom:8px}
-.card h3{font-size:25px;margin-bottom:6px}
-.card p{font-size:15px;color:var(--muted);margin-bottom:16px;flex:1}
-.card.star{outline:3px solid var(--coral)}
-.card .rb{position:absolute;margin:12px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px}
-.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
-.dots i{width:7px;height:7px;border-radius:9px;background:#3d5654;transition:.25s}
+.oc{flex:0 0 84%;scroll-snap-align:center;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.oc img{width:100%;height:170px;object-fit:cover}
+.oc .in{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.oc .tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--sea-d);background:var(--sea-l);padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.oc h3{font-size:23px;margin-bottom:5px}
+.oc p{font-size:14.5px;color:var(--muted);margin-bottom:14px;flex:1}
+.oc .btn{min-height:50px;font-size:15px}
+.oc .rb{position:absolute;top:12px;left:12px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px}
+.oc.star{box-shadow:0 0 0 3px var(--coral)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
+.dots i{width:7px;height:7px;border-radius:9px;background:#3b5452;transition:.25s}
 .dots i.on{width:22px;background:var(--coral)}
 </style>
 <section class="offres" id="offres">
   <div class="w">
-    <div class="k rv" style="color:#7fd0c4">Accompagnements</div>
+    <div class="k rv">Accompagnements</div>
     <h2 class="h2 rv">Choisis ta façon d'avancer</h2>
     <p class="lead rv">Fais glisser pour voir les 3 formules →</p>
     <div class="car" id="car">
-      <div class="card star" style="position:relative"><span class="rb">Le plus choisi</span><img src="img/coaching.jpg" alt="" style="object-position:50% 25%"><div class="in"><span class="tag">Individuel · 90 jours</span><h3>Programme S.M.S</h3><p>Bilan de départ, séances individuelles et suivi entre les séances.</p><a class="btn b-main" href="#plan">Réserver un appel découverte</a></div></div>
-      <div class="card"><img src="img/groupe.jpg" alt="" style="object-position:50% 40%"><div class="in"><span class="tag">En salle</span><h3>Cours collectifs</h3><p>Renforcement et cardio doux en petit groupe, tous niveaux.</p><a class="btn b-dark" href="#plan">Voir les horaires</a></div></div>
-      <div class="card"><img src="img/plein-air.jpg" alt=""><div class="in"><span class="tag">Plein air</span><h3>Séances au soleil</h3><p>Respirer, s'étirer et se renforcer dehors, dans une ambiance détente.</p><a class="btn b-dark" href="#plan">Je veux essayer</a></div></div>
+      <div class="oc star"><span class="rb">Le plus choisi</span><img src="img/coaching.jpg" alt="" style="object-position:50% 25%"><div class="in"><span class="tag">Individuel · 90 jours</span><h3>Programme S.M.S</h3><p>Bilan de départ, séances individuelles et suivi entre les séances.</p><a class="btn b-main" href="#plan">Réserver un appel découverte</a></div></div>
+      <div class="oc"><img src="img/groupe.jpg" alt="" style="object-position:50% 40%"><div class="in"><span class="tag">En salle</span><h3>Cours collectifs</h3><p>Renforcement et cardio doux en petit groupe, tous niveaux.</p><a class="btn b-dark" href="#plan">Voir les horaires</a></div></div>
+      <div class="oc"><img src="img/plein-air.jpg" alt=""><div class="in"><span class="tag">Plein air</span><h3>Séances au soleil</h3><p>Respirer, s'étirer et se renforcer dehors.</p><a class="btn b-dark" href="#plan">Je veux essayer</a></div></div>
     </div>
     <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
   </div>
@@ -190,171 +199,145 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:64px
 
 <!-- MOI -->
 <style>
-.me{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.me img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--sea);flex:none}
-.me h2{font-size:32px}
-.me small{color:var(--muted);font-size:14px}
-.moi p{color:var(--muted);margin-bottom:12px;font-size:16.5px}
-.quote{margin-top:20px;background:var(--sea);color:#fff;border-radius:22px;padding:22px;font-family:"DM Serif Display",serif;font-size:23px;line-height:1.25}
+.moi .card{text-align:center}
+.moi .av{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--sea);margin:0 auto 12px}
+.moi h2{font-size:30px}
+.moi .role{font-size:13.5px;color:var(--muted);margin:2px 0 14px}
+.moi p.t{color:var(--muted);font-size:15.5px;margin-bottom:10px}
+.quote{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--sand-2);font-family:"DM Serif Display",serif;font-style:italic;font-size:21px;line-height:1.3}
+.quote::before{content:"❝";display:block;font-style:normal;color:var(--coral);font-size:30px;line-height:1;margin-bottom:6px}
+.rev{margin-top:18px;border:2px dashed var(--sand-2);border-radius:18px;padding:14px;color:var(--muted);font-size:13.5px}
+.rev b{display:block;color:var(--ink);font-family:"DM Serif Display",serif;font-weight:400;font-size:18px}
 </style>
 <section class="moi" id="moi">
-  <div class="w"><div>
-    <div class="me rv"><img src="img/nathalie.jpg" alt="Nathalie Prost"><div><h2>Moi, c'est Nathalie</h2><small>Coach mieux-être</small></div></div>
-    <p class="rv">J'accompagne les femmes qui portent tout sur leurs épaules et qui sentent que la pression devient trop forte.</p>
-    <p class="rv">Ma conviction : on relâche le stress en bougeant, pas à pas, et toujours sans jugement.</p>
-    <div class="quote rv">« Prendre soin de toi n'est pas un luxe. C'est ce qui te permet de tenir. »</div>
-    <div class="rev rv"><b>★★★★★ Tes avis clientes ici</b>Emplacement réservé aux vrais témoignages de tes clientes.</div>
+  <div class="w"><div class="card mo">
+    <div class="mo-a">
+      <img class="av rv" src="img/nathalie.jpg" alt="Nathalie Prost">
+      <h2 class="rv">Moi, c'est Nathalie</h2>
+      <div class="role rv">Coach mieux-être</div>
+      <p class="t rv">J'accompagne les femmes qui portent tout sur leurs épaules et qui sentent que la pression devient trop forte.</p>
+      <p class="t rv">Ma conviction : on relâche le stress en bougeant, pas à pas, et toujours sans jugement.</p>
+    </div>
+    <div class="mo-b">
+      <p class="quote rv">Prendre soin de toi n'est pas un luxe. C'est ce qui te permet de tenir.</p>
+      <div class="rev rv"><b>★★★★★ Tes avis clientes ici</b>Emplacement réservé aux vrais témoignages.</div>
+    </div>
   </div></div>
 </section>
 
 <!-- PLAN OFFERT -->
 <style>
-.gift{padding:0 0 110px}
-.box{background:linear-gradient(150deg,var(--coral) 0%,var(--coral-d) 100%);color:#fff;border-radius:28px;padding:28px 22px;position:relative;overflow:hidden}
-.box::before{content:"🎁";position:absolute;right:-6px;top:-14px;font-size:110px;opacity:.18;transform:rotate(12deg)}
-.box h2{font-size:33px;margin-bottom:10px;position:relative}
-.box>*{position:relative;z-index:1}
-.box p{opacity:.95;margin-bottom:16px}
-.box ul{list-style:none;display:grid;gap:8px;margin-bottom:22px;font-size:15.5px}
-.box li::before{content:"✓";font-weight:700;margin-right:8px}
-.box .btn{background:#fff;color:var(--coral-d)}
-.box small{display:block;text-align:center;margin-top:10px;font-size:13px;opacity:.85}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 120px}
+.gift{padding:22px 0 30px}
+.gbox{background:linear-gradient(150deg,var(--coral),var(--coral-d));color:#fff;border-radius:var(--r);padding:28px 22px;position:relative;overflow:hidden}
+.gbox::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1);right:-80px;top:-80px}
+.gbox>*{position:relative;z-index:1}
+.gbox .k{color:#fff}.gbox .k::before{background:#fff}
+.gbox h2{font-size:31px;margin-bottom:8px}
+.gbox p{opacity:.95;margin-bottom:16px;font-size:15.5px}
+.gbox ul{list-style:none;display:grid;gap:8px;margin-bottom:20px;font-size:15px}
+.gbox li{display:flex;gap:8px}.gbox li::before{content:"✓";font-weight:700}
+.gbox .btn{background:#fff;color:var(--coral-d)}
+.gbox small{display:block;text-align:center;margin-top:10px;font-size:12.5px;opacity:.85}
+footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 20px 100px}
 </style>
 <section class="gift" id="plan">
-  <div class="w"><div class="box rv">
-    <div><h2>Ton plan anti&#8209;épuisement, offert</h2>
-    <p>Commence à souffler dès cette semaine.</p></div>
-    <div><ul><li>Les 3 signaux qui doivent t'alerter</li><li>Une routine de 10 minutes pour décompresser</li><li>Les premières étapes de la méthode S.M.S</li></ul>
-    <a class="btn" href="https://www.instagram.com/coach.nathalieprost/" target="_blank" rel="noopener">Je le reçois gratuitement →</a>
-    <small>Gratuit · sans engagement</small></div>
+  <div class="w"><div class="gbox rv">
+    <div>
+      <div class="k">Cadeau</div>
+      <h2>Ton plan anti&#8209;épuisement, offert</h2>
+      <p>Commence à souffler dès cette semaine.</p>
+    </div>
+    <div>
+      <ul><li>Les 3 signaux qui doivent t'alerter</li><li>Une routine de 10 minutes pour décompresser</li><li>Les premières étapes de la méthode S.M.S</li></ul>
+      <a class="btn" href="https://www.instagram.com/coach.nathalieprost/" target="_blank" rel="noopener">Je le reçois gratuitement →</a>
+      <small>Gratuit · sans engagement</small>
+    </div>
   </div></div>
 </section>
 <footer>© Nathalie Prost · Coach mieux-être · Mentions légales</footer>
 
-<!-- BARRE MOBILE -->
+<!-- BARRE MOBILE + ORDINATEUR -->
 <style>
-.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;background:rgba(22,48,47,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px;border-radius:22px;box-shadow:0 16px 34px rgba(0,0,0,.3);transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;gap:10px;background:rgba(22,48,47,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 8px 8px 12px;border-radius:22px;color:#fff;box-shadow:0 16px 34px rgba(0,0,0,.3);transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
 .dock.show{transform:none}
-.dock .btn{flex:1;min-height:50px;font-size:15px;padding:0 12px}
-.dock .ig{flex:none;width:50px;min-height:50px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center}
-
-/* ===== MOBILE : hero + fin de page ===== */
-.rev{border:2px dashed var(--sand-2);border-radius:18px;padding:16px;text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
-.rev b{display:block;color:var(--ink);font-family:"DM Serif Display",serif;font-weight:400;font-size:19px;margin-bottom:2px}
-@media (max-width:899px){
-  /* Hero : photo en haut, texte dans une carte qui chevauche */
-  .hero{display:block;height:auto;min-height:0;color:var(--ink);background:var(--sand);padding-bottom:8px}
-  .hero::after{display:none}
-  .hero .bg{position:relative;inset:auto;display:block;width:100%;height:56svh;min-height:360px;border-radius:0 0 40px 40px;object-position:58% 45%;animation:none}
-  .hero .w{position:relative;z-index:2;margin:-46px 14px 0;width:auto;background:#fff;border-radius:28px;padding:24px 20px 20px;box-shadow:0 24px 44px -26px rgba(22,48,47,.5)}
-  .hero h1{font-size:34px;color:var(--ink)}
-  .hero h1 i{color:var(--coral)}
-  .hero p{color:var(--muted);opacity:1;font-size:16px;margin-bottom:18px}
-  .b-glass{background:var(--sand);color:var(--ink);border:1.5px solid var(--sand-2);backdrop-filter:none;-webkit-backdrop-filter:none}
-  .scrollhint{color:var(--muted);margin-top:14px}
-  nav{position:absolute}
-  .test{border-radius:28px;margin:18px 10px 0}
-  /* Fin de page : une carte « Moi » qui regroupe portrait, citation et avis */
-  .moi{padding:20px 0 34px}
-  .moi .w>div{background:#fff;border-radius:30px;padding:26px 20px 20px;box-shadow:0 18px 40px -30px rgba(22,48,47,.4)}
-  .me{flex-direction:column;text-align:center;gap:10px}
-  .me img{width:96px;height:96px}
-  .me h2{font-size:30px}
-  .moi p{text-align:center;font-size:15.5px}
-  .quote{background:none;color:var(--ink);font-size:21px;font-style:italic;text-align:center;padding:18px 6px 4px;margin-top:8px;border-top:1px solid var(--sand-2);border-radius:0}
-  .quote::before{content:"❝";display:block;color:var(--coral);font-size:34px;line-height:1;margin-bottom:4px;font-style:normal}
-  .gift{padding:0 0 110px}
-  .gift .w{padding:0 10px}
-  .box{border-radius:30px;padding:30px 22px}
-}
-@media (min-width:900px){.moi .rev{grid-column:1}}
-.collage,.tpts,.mphoto{display:none}
-.hero:has(.collage) .bg{}
+.dock img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.dock span{flex:1;font-size:13px;font-weight:600;line-height:1.25}
+.dock span small{display:block;color:#a9bebc;font-weight:500}
+.dock .btn{min-height:46px;font-size:14.5px;padding:0 14px;border-radius:14px}
 @media (min-width:900px){
-  .w{padding:0 48px}
-  nav{position:sticky;top:0;background:rgba(247,241,232,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--sand-2)}
-  nav .w{height:72px}
-  .brand,.links{color:var(--ink)}
-  .links{display:flex}.links a:hover{color:var(--sea)}
-  .ncta{background:var(--coral);border:0;color:#fff;padding:11px 18px}
-  .hero{height:calc(100vh - 72px);min-height:620px;max-height:880px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:0 max(48px,calc((100vw - 1184px)/2));margin:0}
-  .hero .bg{display:block;inset:0;height:100%;object-position:50% 62%;animation:zoom 18s ease-out both}
-  .hero::after{display:block;background:linear-gradient(90deg,rgba(10,38,37,.92) 0%,rgba(10,38,37,.72) 38%,rgba(10,38,37,.15) 70%,rgba(10,38,37,.05) 100%),linear-gradient(0deg,rgba(10,38,37,.5),transparent 30%)}
-  .hero .w{padding:0;max-width:none;position:relative;z-index:2}
-  .hero h1{font-size:70px;color:#fff}
-  .hero h1 i{color:#ffc3a6}
-  .hero p{font-size:19px;color:#e4eeec;opacity:1}
+  .w{padding:0 44px}
+  section{padding:40px 0}
+  .card{padding:56px;border-radius:36px}
+  .h2{font-size:48px}
+  .lead{font-size:17px}
+  .links{display:flex;color:#fff}
+  nav.solid .links{color:var(--ink)}
+  .hero{height:100vh;min-height:640px;max-height:900px;padding:0;display:flex;align-items:center}
+  .hero::before{display:none}
+  .hero .bg{position:absolute;inset:0;height:100%;max-height:none;border-radius:0;object-position:50% 62%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,38,37,.92),rgba(10,38,37,.7) 38%,rgba(10,38,37,.15) 70%,transparent)}
+  .hero .w{margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;z-index:3}
+  .hero .card{background:none;box-shadow:none;padding:0;color:#fff}
+  .chip{background:rgba(255,255,255,.16);color:#fff}.chip i{background:#7ee0c8}
+  .hero h1{font-size:68px}.hero h1 i{color:#ffc3a6}
+  .hero p{color:#e2edeb;font-size:19px}
   .hero .row{grid-template-columns:auto auto;justify-content:start}
-  .scrollhint{justify-content:flex-start;color:#cfe0de}
-  .collage{display:block;position:relative;z-index:2;height:520px}
-  .collage .c1{display:none}
-  .collage .c2{position:absolute;right:4%;top:8%;width:52%;height:62%;object-fit:cover;object-position:50% 40%;border-radius:24px;border:6px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transform:rotate(3deg)}
-  .collage .c3{position:absolute;left:6%;bottom:12%;display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);padding:12px 20px 12px 12px;border-radius:99px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
-  .collage .c3 img{width:56px;height:56px;border-radius:50%;object-fit:cover}
-  .collage .c3 b{display:block;font-size:16px}.collage .c3 span{font-size:13px;color:var(--muted)}
-  .collage .c4{position:absolute;left:14%;top:14%;background:var(--coral);color:#fff;padding:18px 22px;border-radius:22px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);transform:rotate(-3deg)}
-  .collage .c4 b{font-family:"DM Serif Display",serif;font-weight:400;font-size:38px;display:block;line-height:1}
-  .collage .c4 span{font-size:14px}
-  .collage .c5{position:absolute;right:10%;bottom:4%;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);color:#fff;padding:14px 18px;border-radius:18px;font-size:14px;max-width:230px}
-  .collage .c5 b{display:block;font-size:15px;margin-bottom:2px}
-  .collage>*{animation:float 6s ease-in-out infinite}
-  .collage .c3{animation-delay:-2s}.collage .c4{animation-delay:-4s}
-  @keyframes float{50%{translate:0 -8px}}
-  section{padding:110px 0}
-  .h2{font-size:52px}
-  .test{border-radius:36px;max-width:1280px;margin:90px auto 0;box-shadow:0 30px 60px -40px rgba(22,48,47,.25)}
-  .test .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
-  .tpts{display:grid;gap:10px;list-style:none;color:var(--muted);font-size:16px}
-  .quiz{padding:36px;border-radius:28px}
-  .qq{font-size:32px;min-height:80px}
-  .qa button:hover{border-color:var(--sea);background:var(--sea-l)}
-  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
-  .ph img{height:560px}
+  .hero .btn{white-space:nowrap}
+  .b-soft{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+  .mini{border-color:rgba(255,255,255,.2);color:#d5e3e1}
+  .collage{display:block;position:relative;height:500px}
+  .collage>*{position:absolute;animation:fl 6s ease-in-out infinite}
+  .c2{right:4%;top:6%;width:54%;height:64%;object-fit:cover;border-radius:24px;border:6px solid rgba(255,255,255,.92);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);rotate:3deg}
+  .c3{left:6%;bottom:12%;display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);padding:12px 20px 12px 12px;border-radius:99px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);animation-delay:-2s}
+  .c3 img{width:54px;height:54px;border-radius:50%;object-fit:cover}.c3 b{display:block}.c3 span{font-size:13px;color:var(--muted)}
+  .c4{left:14%;top:14%;background:var(--coral);color:#fff;padding:18px 22px;border-radius:22px;rotate:-3deg;animation-delay:-4s}
+  .c4 b{font-family:"DM Serif Display",serif;font-weight:400;font-size:38px;display:block;line-height:1}.c4 span{font-size:14px}
+  .c5{right:10%;bottom:2%;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);color:#fff;padding:14px 18px;border-radius:18px;font-size:14px;max-width:230px}
+  .c5 b{display:block}
+  @keyframes fl{50%{translate:0 -8px}}
+  #test{padding-top:80px}
+  .tgrid,.mgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+  .tpts{display:grid;gap:10px;list-style:none;color:var(--muted)}
+  .quiz{padding:34px}.qq{font-size:30px}
+  .ph img{height:520px}
+  .offres{max-width:1180px;margin:40px auto;border-radius:40px;padding:80px 0}
+  .offres .lead,.dots{display:none}
   .car{overflow:visible;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  .card{transition:transform .25s}.card:hover{transform:translateY(-6px)}
-  .card img{height:230px}
-  .offres .lead{display:none}
-  .offres .h2{margin-bottom:36px}
-  .dots{display:none}
-  .moi .w>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;align-items:center}
-  .moi .me,.moi p{grid-column:1}
-  .moi .quote{grid-column:2;grid-row:1/4;margin:0;font-size:34px;padding:44px;border-radius:28px}
-  .me img{width:110px;height:110px}.me h2{font-size:46px}
-  .avis .w{max-width:1280px}
-  .gift{padding:0 0 110px}
-  .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:64px;max-width:none}
-  .box h2{font-size:48px}
-  .box::before{font-size:200px;right:-20px;top:auto;bottom:-50px}
+  .oc img{height:220px}
+  .mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;text-align:left!important}
+  .moi .av{margin:0 0 14px}
+  .quote{border:0;margin:0;padding:0;font-size:34px}
+  .gbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:64px;border-radius:36px}
+  .gbox h2{font-size:48px}
+  .gift{padding-bottom:60px}
   footer{padding-bottom:40px}
   .dock{display:none}
 }
 </style>
 <div class="dock" id="dock">
-  <a class="btn b-main" href="#plan">🎁 Mon plan offert</a>
-  <a class="ig" href="https://www.instagram.com/coach.nathalieprost/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+  <img src="img/nathalie.jpg" alt="">
+  <span>Nathalie Prost<small>Ton plan anti-épuisement</small></span>
+  <a class="btn b-main" href="#plan">🎁 Je le reçois</a>
 </div>
 
 <script>
 {
-/* Apparition au défilement */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-/* Barre du bas : visible après le haut de page, cachée sur le plan offert */
-const dock=document.getElementById('dock');
-const hero=document.querySelector('.hero'),plan=document.getElementById('plan');
+const nav=document.getElementById('nav'),dock=document.getElementById('dock'),hero=document.querySelector('.hero'),plan=document.getElementById('plan');
 let pastHero=false,onPlan=false;
 const upd=()=>dock.classList.toggle('show',pastHero&&!onPlan);
-new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()},{threshold:.2}).observe(hero);
+new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()},{threshold:.05}).observe(document.querySelector('.hero .row'));
 new IntersectionObserver(([e])=>{onPlan=e.isIntersecting;upd()},{threshold:.3}).observe(plan);
 
-/* Ligne de la méthode qui se remplit */
 const tl=document.getElementById('tl'),fill=document.getElementById('fill');
-const onScroll=()=>{const r=tl.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.7-r.top)/r.height));fill.style.height=(p*(r.height-12))+'px'};
+const onScroll=()=>{
+  nav.classList.toggle('solid',scrollY>hero.querySelector('.bg').offsetHeight-80);
+  const r=tl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.7-r.top)/r.height));fill.style.height=(p*(r.height-12))+'px';
+};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* Test */
 const Q=["Tu te réveilles déjà fatiguée ?","Ta tête tourne encore le soir, même au lit ?","Tu passes toujours après tout le monde ?","Tu te sens parfois au bord de craquer ?"];
 let i=0,score=0;
 const qq=document.getElementById('qq'),qn=document.getElementById('qn'),qbar=document.getElementById('qbar'),quiz=document.getElementById('quiz');
@@ -370,12 +353,11 @@ quiz.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{
   document.getElementById('rg').textContent=score+'/4';
   document.getElementById('rt').textContent=R[0];
   document.getElementById('rp').textContent=R[1];
-  setTimeout(()=>quiz.classList.add('done'),250);
+  setTimeout(()=>quiz.classList.add('done'),220);
 });
 
-/* Points du carrousel */
 const car=document.getElementById('car'),dots=[...document.querySelectorAll('#dots i')];
-car.addEventListener('scroll',()=>{const n=Math.round(car.scrollLeft/(car.firstElementChild.offsetWidth+14));dots.forEach((d,k)=>d.classList.toggle('on',k===n))},{passive:true});
+car.addEventListener('scroll',()=>{const n=Math.round(car.scrollLeft/(car.firstElementChild.offsetWidth+12));dots.forEach((d,k)=>d.classList.toggle('on',k===n))},{passive:true});
 }
 </script>
 </body>
