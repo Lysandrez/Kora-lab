@@ -337,6 +337,12 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 120px}
   .gift{padding-bottom:18px!important}
 }
 @media (min-width:900px){.moi .rev{grid-column:1}}
+
+/* Boutons du questionnaire en couleur */
+.qa button{border:0!important;color:#fff!important;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
+.qa button[data-v="1"]{background:var(--coral)!important}
+.qa button[data-v="0"]{background:var(--ink)!important}
+.qa button:hover,.qa button:active{filter:brightness(1.08);transform:scale(.97)}
 .collage,.tpts,.mphoto{display:none}
 @media (min-width:900px){.arch{display:contents}.mb1,.mb2,.htags{display:none}}
 .hero:has(.collage) .bg{}
