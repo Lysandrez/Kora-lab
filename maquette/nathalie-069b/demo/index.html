@@ -65,7 +65,11 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:64px
 @keyframes bob{50%{transform:translateY(5px)}}
 </style>
 <header class="hero">
-  <img class="bg" src="img/plein-air-hd.jpg" alt="Séance collective en plein air sous les palmiers">
+  <div class="arch">
+    <img class="bg" src="img/plein-air-hd.jpg" alt="Séance collective en plein air sous les palmiers">
+    <div class="mb1"><b>90 jours</b><span>pour retrouver ton souffle</span></div>
+    <div class="mb2"><img src="img/nathalie.jpg" alt=""><div><b>Nathalie</b><span>Coach mieux-être</span></div></div>
+  </div>
   <div class="w">
     <h1>Toujours à 100&nbsp;%, mais <i>vidée</i> à l'intérieur ?</h1>
     <p>J'aide les femmes de 30+ à éviter le burn-out en 90 jours. En douceur, sans pression ni jugement.</p>
@@ -239,50 +243,77 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 120px}
 .dock .btn{flex:1;min-height:50px;font-size:15px;padding:0 12px}
 .dock .ig{flex:none;width:50px;min-height:50px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center}
 
-/* ===== MOBILE : sections à plat, bandes pleine largeur ===== */
+/* ===== MOBILE : un seul fond continu, rythme par l'espace ===== */
 .rev{border:1.5px dashed var(--sand-2);border-radius:16px;padding:14px;text-align:center;color:var(--muted);font-size:13.5px;margin-top:20px}
 .rev b{display:block;color:var(--ink);font-family:"DM Serif Display",serif;font-weight:400;font-size:18px;margin-bottom:2px}
 @media (max-width:899px){
-  section{padding:48px 0}
-  .h2{font-size:30px}
-  .lead{font-size:15.5px;margin-bottom:20px}
+  body{background:var(--sand)}
+  section{padding:30px 0}
+  .w{padding:0 22px}
+  .h2{font-size:31px}
+  .lead{font-size:15.5px;margin-bottom:22px}
+  .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* Nav sombre sur fond clair */
   nav{position:absolute}
-  /* Hero : photo pleine largeur, texte posé dessous sur le sable */
-  .hero{display:block;height:auto;min-height:0;color:var(--ink);background:var(--sand)}
-  .hero::after{content:"";top:0;bottom:auto;height:110px;background:linear-gradient(rgba(8,35,35,.5),transparent)}
-  .hero .bg{position:relative;inset:auto;display:block;width:100%;height:52svh;min-height:330px;object-position:58% 50%;animation:none}
-  .hero .w{padding:28px 20px 40px}
-  .hero h1{font-size:35px;color:var(--ink);margin-bottom:12px}
+  .brand{color:var(--ink)}
+  .ncta{background:var(--coral);border-color:var(--coral);color:#fff;backdrop-filter:none}
+
+  /* Hero éditorial : titre, puis photo en arche avec pastilles, puis boutons */
+  .hero{display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:0;color:var(--ink);background:none;overflow:visible;padding:84px 0 8px}
+  .hero::after,.hero .collage{display:none}
+  .hero .w{display:contents}
+  .hero h1{order:1;font-size:39px;line-height:1.04;padding:0 22px;margin-bottom:12px}
   .hero h1 i{color:var(--coral)}
-  .hero p{color:var(--muted);opacity:1;font-size:16px;margin-bottom:22px}
-  .b-glass{background:transparent;color:var(--ink);border:1.5px solid var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
-  .scrollhint{color:var(--muted);opacity:1;margin-top:16px}
-  /* Test : bande blanche */
-  .test{border-radius:0;background:#fff}
-  .quiz{border-radius:20px;padding:18px}
+  .hero p{order:2;color:var(--muted);opacity:1;font-size:16px;padding:0 22px;margin-bottom:26px;max-width:none}
+  .arch{order:3;position:relative;margin:0 22px}
+  .hero .bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1/1.05;border-radius:999px 999px 28px 28px;object-position:52% 62%;animation:none;box-shadow:0 30px 50px -30px rgba(22,48,47,.6)}
+  .mb1{position:absolute;left:-8px;top:34%;background:var(--coral);color:#fff;padding:12px 16px;border-radius:18px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);rotate:-4deg;white-space:nowrap;animation:fl 6s ease-in-out infinite}
+  .mb1 b{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;display:block;line-height:1}
+  .mb1 span{font-size:12px}
+  .mb2{position:absolute;right:-8px;bottom:22px;display:flex;gap:10px;align-items:center;background:#fff;padding:8px 16px 8px 8px;border-radius:99px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);white-space:nowrap;animation:fl 6s ease-in-out -3s infinite}
+  .mb2 img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+  .mb2 b{display:block;font-size:14px;line-height:1.2}.mb2 span{font-size:12px;color:var(--muted)}
+  @keyframes fl{50%{translate:0 -6px}}
+  .hero .row{order:5;padding:26px 22px 0}
+  .b-glass{background:transparent;color:var(--ink);border:1.5px solid var(--sand-2);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .scrollhint{order:6;color:var(--muted);opacity:1;margin-top:14px}
+
+  /* Test : un vrai widget, donc une carte */
+  .test{background:none;border-radius:0;padding-top:40px}
+  .quiz{background:#fff;border-radius:24px;padding:20px;box-shadow:0 24px 50px -36px rgba(22,48,47,.55)}
+  .qa button{background:var(--sand)}
   .qq{font-size:23px}
-  /* Méthode : sur le sable */
-  .ph img{height:240px}
-  .ph{border-radius:20px}
-  /* Offres : bande foncée */
-  .offres{padding:52px 0 40px}
-  /* Moi : bande blanche, centrée */
-  .moi{background:#fff;text-align:center}
-  .me{flex-direction:column;gap:10px}
-  .me img{width:100px;height:100px}
-  .me h2{font-size:30px}
+
+  /* Méthode : frise sur le fond, photo arrondie */
+  .tl .st::before{background:var(--sand)}
+  .ph{border-radius:24px}
+  .ph img{height:250px}
+
+  /* Offres : même fond, cartes produits en carrousel */
+  .offres{background:none;color:var(--ink);padding:30px 0}
+  .offres .k{color:var(--sea)!important}
+  .offres .lead{color:var(--muted)}
+  .card{box-shadow:0 22px 44px -32px rgba(22,48,47,.55)}
+  .dots i{background:var(--sand-2)}
+
+  /* Moi : portrait + texte qui coulent, citation en grand */
+  .moi{background:none}
+  .me{gap:14px}
+  .me img{width:72px;height:72px}
+  .me h2{font-size:28px}
   .moi p{font-size:15.5px}
-  .quote{background:none;color:var(--ink);font-style:italic;font-size:22px;text-align:center;padding:22px 0 0;margin-top:14px;border-top:1px solid var(--sand-2);border-radius:0}
-  .quote::before{content:"❝";display:block;color:var(--coral);font-size:32px;line-height:1;margin-bottom:6px;font-style:normal}
-  /* Plan offert : bande corail pleine largeur */
-  .gift{padding:0}
-  .gift .w{padding:0}
-  .box{border-radius:0;padding:52px 22px 56px}
-  .box::before{right:10px;top:10px;font-size:90px}
-  footer{background:var(--ink);color:#9fb3b1;padding:22px 20px 100px}
+  .quote{background:none;color:var(--ink);padding:0 0 0 18px;margin-top:22px;border-left:3px solid var(--coral);border-radius:0;font-style:italic;font-size:22px}
+
+  /* Plan offert : la carte cadeau */
+  .gift{padding:24px 0 34px}
+  .box{border-radius:28px;padding:30px 22px;box-shadow:0 26px 50px -30px rgba(212,96,62,.8)}
+  .box::before{right:-4px;top:-10px;font-size:96px}
+  footer{padding:6px 20px 100px}
 }
 @media (min-width:900px){.moi .rev{grid-column:1}}
 .collage,.tpts,.mphoto{display:none}
+@media (min-width:900px){.arch{display:contents}.mb1,.mb2{display:none}}
 .hero:has(.collage) .bg{}
 @media (min-width:900px){
   .w{padding:0 48px}
