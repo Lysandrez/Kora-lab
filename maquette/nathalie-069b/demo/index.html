@@ -404,6 +404,20 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 120px}
   footer{padding-bottom:40px}
   .dock{display:none}
 }
+
+/* Ordinateur aligné sur le mobile : bandes pleine largeur, 2 transitions arrondies */
+@media (min-width:900px){
+  .test{background:#fff!important;border-radius:0!important;max-width:none!important;margin:0!important;box-shadow:none!important;padding:110px 0 140px!important}
+  .test .w{max-width:1140px}
+  .quiz{background:var(--sand)}
+  #methode,.moi{position:relative;z-index:4;border-radius:48px 48px 0 0;margin-top:-48px}
+  #methode{background:var(--sand);padding:110px 0 140px}
+  .offres{background:var(--ink)!important;color:#fff;max-width:none!important;margin:0!important;border-radius:0!important;padding:110px 0!important}
+  .moi{background:var(--sand);padding:110px 0 60px}
+  .gift{background:var(--sand)}
+  .moi .quote{background:none!important;color:var(--ink)!important;font-style:italic;border-left:3px solid var(--coral);border-radius:0!important;padding:4px 0 4px 26px!important;font-size:34px!important}
+  .me img{border-color:var(--coral)}
+}
 </style>
 <div class="dock" id="dock">
   <a class="btn b-main" href="#plan">🎁 Mon plan offert</a>
