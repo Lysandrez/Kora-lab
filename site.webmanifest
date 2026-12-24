@@ -1,12 +1,12 @@
 {
-  "name": "Kora Lab",
-  "short_name": "Kora Lab",
-  "description": "Sites internet clé en main pour artisans, thérapeutes, coachs et créatrices, dès 190 €.",
+  "name": "KoraLab",
+  "short_name": "KoraLab",
+  "description": "Sites internet pour indépendantes, dès 190 €.",
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f1ec",
-  "theme_color": "#33302b",
+  "background_color": "#FBF3F5",
+  "theme_color": "#3A1533",
   "icons": [
     {
       "src": "/favicon-48.png",
